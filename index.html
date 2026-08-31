@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoTech Hub — projetos de tecnologia e sustentabilidade organizados por temas.">
+  <title>EcoTech Hub | Tecnologia & Sustentabilidade</title>
+  <style>
+    :root{
+      --bg:#07120f;
+      --bg2:#0b1d18;
+      --panel:#102821;
+      --panel2:#132f26;
+      --text:#eefcf5;
+      --muted:#a7c3b8;
+      --accent:#62e6a4;
+      --accent2:#36c9d8;
+      --line:rgba(130,240,190,.16);
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%,rgba(54,201,216,.12),transparent 30%),
+        radial-gradient(circle at 90% 20%,rgba(98,230,164,.10),transparent 28%),
+        linear-gradient(180deg,var(--bg),#081713 55%,#06100d);
+      color:var(--text);line-height:1.6;min-height:100vh;
+    }
+    a{color:inherit}
+    .grid-bg{
+      position:fixed;inset:0;pointer-events:none;opacity:.22;z-index:-1;
+      background-image:
+        linear-gradient(rgba(98,230,164,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(98,230,164,.04) 1px,transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(to bottom,black,transparent 85%);
+    }
+    header{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(18px);
+      background:rgba(5,17,13,.78);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      max-width:1200px;margin:auto;padding:14px 22px;
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+    }
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.4px}
+    .logo{
+      width:38px;height:38px;border:1px solid rgba(98,230,164,.5);
+      border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(145deg,rgba(98,230,164,.2),rgba(54,201,216,.12));
+      box-shadow:0 0 25px rgba(98,230,164,.12);
+    }
+    .brand span{color:var(--accent)}
+    nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    nav a{
+      text-decoration:none;color:var(--muted);font-size:.86rem;
+      padding:7px 10px;border-radius:9px;transition:.2s;
+    }
+    nav a:hover{color:var(--text);background:rgba(98,230,164,.09)}
+    main{max-width:1200px;margin:auto;padding:0 22px 70px}
+    .hero{padding:82px 0 52px;display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:end}
+    .eyebrow{
+      display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border:1px solid var(--line);
+      border-radius:999px;color:var(--accent);font-size:.78rem;font-weight:700;
+      background:rgba(98,230,164,.05);margin-bottom:17px;
+    }
+    h1{font-size:clamp(2.4rem,6vw,5.4rem);line-height:.98;letter-spacing:-.055em;max-width:820px}
+    h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:1.05rem;max-width:730px;margin-top:22px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .stat{padding:18px;border:1px solid var(--line);background:rgba(16,40,33,.65);border-radius:16px}
+    .stat strong{display:block;font-size:1.8rem;color:var(--accent)}
+    .stat small{color:var(--muted)}
+    .toolbar{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      margin:10px 0 38px;padding:12px;border:1px solid var(--line);
+      border-radius:16px;background:rgba(10,31,24,.72);
+    }
+    .search{
+      flex:1;max-width:440px;display:flex;align-items:center;gap:9px;
+      padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:#081a15;
+    }
+    .search input{width:100%;background:none;border:0;outline:0;color:var(--text);font-size:.95rem}
+    .search input::placeholder{color:#78988b}
+    .hint{color:var(--muted);font-size:.82rem}
+    section{scroll-margin-top:85px;margin-top:58px}
+    .section-head{
+      display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px;
+    }
+    .section-title{display:flex;gap:14px;align-items:flex-start}
+    .number{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+      background:rgba(98,230,164,.1);border:1px solid rgba(98,230,164,.25);
+      color:var(--accent);font-weight:800;flex:none;
+    }
+    h2{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.025em}
+    .section-head p{color:var(--muted);max-width:760px;margin-top:5px}
+    .section-tag{font-size:.74rem;color:var(--accent2);border:1px solid rgba(54,201,216,.2);padding:6px 9px;border-radius:999px;white-space:nowrap}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .card{
+      position:relative;overflow:hidden;min-height:260px;padding:22px;
+      border:1px solid var(--line);border-radius:18px;
+      background:linear-gradient(160deg,rgba(19,47,38,.94),rgba(10,28,22,.94));
+      box-shadow:0 8px 30px rgba(0,0,0,.12);
+      transition:transform .22s,border-color .22s,box-shadow .22s;
+      display:flex;flex-direction:column;
+    }
+    .card::after{
+      content:"";position:absolute;right:-35px;top:-35px;width:110px;height:110px;border-radius:50%;
+      background:radial-gradient(circle,rgba(98,230,164,.12),transparent 65%);
+    }
+    .card:hover{transform:translateY(-5px);border-color:rgba(98,230,164,.36);box-shadow:var(--shadow)}
+    .icon{
+      width:44px;height:44px;display:grid;place-items:center;border-radius:13px;
+      background:rgba(98,230,164,.1);border:1px solid rgba(98,230,164,.18);
+      font-size:1.3rem;margin-bottom:18px;
+    }
+    .card-image{
+      width:calc(100% + 44px);height:170px;object-fit:cover;
+      margin:-22px -22px 18px;border-bottom:1px solid var(--line);
+      display:block;
+    }
+    .card-image-wrap{overflow:hidden;margin:-22px -22px 18px}
+    .card-image-wrap img{width:100%;height:170px;object-fit:cover;display:block}
+    .card h3{font-size:1.14rem;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:.9rem;flex:1}
+    .card-footer{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .badge{font-size:.7rem;color:#bcefd7;padding:5px 8px;border-radius:999px;background:rgba(98,230,164,.07);border:1px solid rgba(98,230,164,.14)}
+    .visit{
+      text-decoration:none;font-size:.82rem;font-weight:750;color:#06120e;
+      background:linear-gradient(90deg,var(--accent),#8bf0c1);
+      padding:8px 11px;border-radius:9px;transition:.2s;
+    }
+    .visit:hover{filter:brightness(1.08);transform:translateX(2px)}
+    .empty{display:none;text-align:center;padding:40px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+    footer{
+      margin-top:70px;padding:28px 0;border-top:1px solid var(--line);
+      color:var(--muted);font-size:.84rem;display:flex;justify-content:space-between;gap:20px;
+    }
+    .top{
+      position:fixed;right:20px;bottom:20px;width:43px;height:43px;border-radius:12px;
+      border:1px solid var(--line);background:rgba(9,28,22,.9);color:var(--accent);
+      cursor:pointer;font-size:1.1rem;display:none;z-index:15;
+    }
+    .top.show{display:block}
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}.stats{max-width:520px}
+    }
+    @media(max-width:620px){
+      main{padding:0 15px 45px}.hero{padding-top:55px}.cards{grid-template-columns:1fr}
+      .toolbar{align-items:stretch;flex-direction:column}.search{max-width:none}
+      .section-head{align-items:flex-start;flex-direction:column}.section-tag{margin-left:54px}
+      footer{flex-direction:column}.stats{grid-template-columns:1fr 1fr 1fr}
+      .stat{padding:13px}.stat strong{font-size:1.4rem}
+    }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#inicio"><div class="logo">🌱</div><div>Eco<span>Tech</span> Hub</div></a>
+    <nav>
+      <a href="#reciclagem">Reciclagem</a>
+      <a href="#agua">Água & Oceano</a>
+      <a href="#cidades">Cidades</a>
+      <a href="#tecnologia">Tecnologia</a>
+      <a href="#agro">AgroTech</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">◉ CENTRAL DE PROJETOS • SUSTENTABILIDADE + TECNOLOGIA</div>
+      <h1>Ideias que transformam o futuro em <span class="grad">ação.</span></h1>
+      <p>Uma vitrine organizada de projetos que conectam tecnologia, educação e sustentabilidade — da reciclagem inteligente à agricultura do futuro.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>5</strong><small>áreas</small></div>
+      <div class="stat"><strong>14</strong><small>projetos</small></div>
+      <div class="stat"><strong>100%</strong><small>web</small></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">⌕ <input id="search" type="search" placeholder="Buscar projeto, tema ou tecnologia..."></div>
+    <div class="hint">Dica: tente “jogo”, “água”, “cidade” ou “IA”.</div>
+  </div>
+
+  <section id="reciclagem" data-section="reciclagem">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="number">01</div>
+        <div><h2>Reciclagem Inteligente & Logística Reversa</h2><p>Gestão de resíduos, descarte consciente, separação de lixo e logística reversa usando tecnologia.</p></div>
+      </div>
+      <div class="section-tag">RESÍDUOS / REÚSO</div>
+    </div>
+    <div class="cards">
+      <article class="card" data-search="recicla tech reciclagem quiz eletrônicos resíduos jogo">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://s5.static.brasilescola.uol.com.br/be/2024/05/tres-pessoas-carregando-caixas-com-materiais-para-reciclagem.jpg" alt="Imagem ilustrativa de Recicla Tech"></div>
+        <div class="icon">♻️</div><h3>Recicla Tech</h3>
+        <p>Dinâmica interativa de quiz voltada para a conscientização sobre reciclagem de eletrônicos e resíduos do dia a dia.</p>
+        <div class="card-footer"><span class="badge">Quiz educativo</span><a class="visit" href="https://ianlillype.github.io/ReciclaTec---Reciclagem-InteligenteSustentabilidade/#quiz" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="reciclagem inteligente coleta seletiva regras jogo">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLVTYpUbuI70IvsFK6y_k4GzxA2BjrQeq4QnZjho8vrQ&s=10" alt="Imagem ilustrativa de Reciclagem Inteligente"></div>
+        <div class="icon">🗂️</div><h3>Reciclagem Inteligente</h3>
+        <p>Seção de jogo dedicada a ensinar regras de coleta seletiva e reciclagem de maneira prática e interativa.</p>
+        <div class="card-footer"><span class="badge">Jogo</span><a class="visit" href="https://cauaroberto.github.io/Reciclagem/#jogo" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="logística reversa re-loop ciclo vida produtos materiais cadeia produtiva">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4C3hsfckBnoxpQVIfIZzefCRkrkdiMx4NGcclpdWa5w&s=10" alt="Imagem ilustrativa de Logística Reversa (Re-Loop)"></div>
+        <div class="icon">🔄</div><h3>Logística Reversa (Re-Loop)</h3>
+        <p>Abordagem conceitual sobre o ciclo de vida dos produtos e o retorno de materiais descartados à cadeia produtiva.</p>
+        <div class="card-footer"><span class="badge">Ciclo de vida</span><a class="visit" href="https://eloh017.github.io/Re-Loop/" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="agua" data-section="agua">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="number">02</div>
+        <div><h2>Conservação Hídrica & Vida Marinha</h2><p>Preservação dos oceanos, economia de água e gestão consciente de ecossistemas aquáticos.</p></div>
+      </div>
+      <div class="section-tag">ÁGUA / OCEANOS</div>
+    </div>
+    <div class="cards">
+      <article class="card" data-search="aguaeco água preservação uso inteligente jogo educativo">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWak-MA3fzwUXJqqPqDnul2X3Op3-5iuzD7JeWrdjuww&s=10" alt="Imagem ilustrativa de AquaEco"></div>
+        <div class="icon">💧</div><h3>AquaEco</h3>
+        <p>Jogo educativo focado na preservação e no uso inteligente da água.</p>
+        <div class="card-footer"><span class="badge">Água</span><a class="visit" href="https://calopsitodamal20-hue.github.io/aquaeco/#jogo-section" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="ecoceano oceano poluentes mar proteção jogo">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvU35XJXjWQfohcOSm41hTQENXTywFSDKQSRgGrjXlXw&s=10" alt="Imagem ilustrativa de EcoOceano"></div>
+        <div class="icon">🌊</div><h3>EcoOceano</h3>
+        <p>Jogo interativo focado na proteção dos oceanos e na remoção de poluentes dos ecossistemas marinhos.</p>
+        <div class="card-footer"><span class="badge">Oceanos</span><a class="visit" href="https://discordfds124-design.github.io/mar/#jogo" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="mar vivo inteligência artificial sustentabilidade marítima vida marinha">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBBQ3aJSWIF_IO6whvrKlcJ3LLhJYaWkwtkDg6QS2pFw&s=10" alt="Imagem ilustrativa de Mar Vivo"></div>
+        <div class="icon">🐋</div><h3>Mar Vivo</h3>
+        <p>Une sustentabilidade marítima com inteligência artificial para apoiar a proteção da vida marinha.</p>
+        <div class="card-footer"><span class="badge">IA + mar</span><a class="visit" href="https://gabriemoraessilva.github.io/SITE-SUSTEMTABILIDADE-E-TECNOLOGIA-I.A-/" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="cidades" data-section="cidades">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="number">03</div>
+        <div><h2>Cidades Inteligentes & Urbanismo Sustentável</h2><p>Soluções para ambientes urbanos ecologicamente eficientes, energia limpa e transporte sustentável.</p></div>
+      </div>
+      <div class="section-tag">SMART CITIES</div>
+    </div>
+    <div class="cards">
+      <article class="card" data-search="ecocity cidade sustentável gestão construção cidades">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBsOgdQ4YMjYp9eFR-Mf13GqmrjyTxKzn9QduYFf4myQ&s=10" alt="Imagem ilustrativa de EcoCity"></div>
+        <div class="icon">🏙️</div><h3>EcoCity</h3>
+        <p>Interface web que explora a construção e a gestão de cidades sustentáveis.</p>
+        <div class="card-footer"><span class="badge">Smart city</span><a class="visit" href="https://ecocity-os-core.lovable.app/" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="cidade sustentável iluminação eficiência energética urbano inteligente">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTc3vwVfk15HGyulyIJQ-291S3a0W8TJ90mYTxEmVeGQ&s=10" alt="Imagem ilustrativa de Cidade Sustentável"></div>
+        <div class="icon">💡</div><h3>Cidade Sustentável</h3>
+        <p>Apresenta conceitos urbanos inteligentes e iluminação/eficiência energética em um design responsivo e dinâmico.</p>
+        <div class="card-footer"><span class="badge">Energia</span><a class="visit" href="https://bright-urban-glow.lovable.app/" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="ecocity nexus tecnologia ecológica centros urbanos integração">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvK6rXzPWW9LOngtmOBHYi1iPQHOlytHLmdY8PAq0VUA&s=10" alt="Imagem ilustrativa de EcoCity Nexus"></div>
+        <div class="icon">🛰️</div><h3>EcoCity Nexus</h3>
+        <p>Visão abrangente sobre a integração de tecnologias ecológicas em grandes centros urbanos.</p>
+        <div class="card-footer"><span class="badge">Tecnologia</span><a class="visit" href="https://otaviohss2000-cmyk.github.io/fetec-EcoCity/" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tecnologia" data-section="tecnologia">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="number">04</div>
+        <div><h2>Tecnologia Sustentável & Inovação Ecológica</h2><p>Avanços tecnológicos, I.A., robótica e gadgets aplicados à proteção do meio ambiente e à eficiência energética.</p></div>
+      </div>
+      <div class="section-tag">INOVAÇÃO / I.A.</div>
+    </div>
+    <div class="cards">
+      <article class="card" data-search="tecnologia sustentável mini jogo decisões ecológicas tecnologia">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNvonjGb6iuyfqrkGVM4dhtJQ4r7UPHKD9LaRM6XeWBA&s=10" alt="Imagem ilustrativa de Tecnologia Sustentável"></div>
+        <div class="icon">⚙️</div><h3>Tecnologia Sustentável</h3>
+        <p>Mini-jogo que desafia o usuário a tomar decisões ecológicas utilizando a tecnologia a seu favor.</p>
+        <div class="card-footer"><span class="badge">Mini-jogo</span><a class="visit" href="https://danks0s.github.io/Site-ecologico/#jogo" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="sustentabilidade tecnologia tecnologias limpas jogo educativo">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdNt6m9XYzRpTqVN8vQDccHnxAMtlk5s3HnJSr9ixEpQ&s=10" alt="Imagem ilustrativa de Sustentabilidade e Tecnologia"></div>
+        <div class="icon">🔋</div><h3>Sustentabilidade e Tecnologia</h3>
+        <p>Combina conteúdo educativo sobre tecnologias limpas com uma área de jogo interativo para engajamento do público.</p>
+        <div class="card-footer"><span class="badge">Tecnologias limpas</span><a class="visit" href="https://estevamg136ac.github.io/FETEC-Sustentabilidade-/#jogo" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="tecnologia natureza quiz inovação preservação ambiental equilíbrio">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4BqA4QVWHO2pQ2wZoDMVoNejaQpoI86I-O61J1LpkYw&s=10" alt="Imagem ilustrativa de Tecnologia & Natureza"></div>
+        <div class="icon">🌿</div><h3>Tecnologia & Natureza</h3>
+        <p>Quiz para testar conhecimentos sobre o equilíbrio entre inovação tecnológica e preservação ambiental.</p>
+        <div class="card-footer"><span class="badge">Quiz</span><a class="visit" href="https://joaopedromunhoz010-ops.github.io/site-top/#quiz-section" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="agro" data-section="agro">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="number">05</div>
+        <div><h2>Agricultura Sustentável & AgroTech</h2><p>Inovações no campo, como irrigação inteligente, cultivo orgânico e redução de impactos na produção agrícola.</p></div>
+      </div>
+      <div class="section-tag">AGRO / SOLO</div>
+    </div>
+    <div class="cards">
+      <article class="card" data-search="agro verde agronegócio sustentável solo tecnologia">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_-z-dIvQ99KXBe_Qk7V6Ccal_TGFsN501J8044telGA&s=10" alt="Imagem ilustrativa de Agro Verde"></div>
+        <div class="icon">🌾</div><h3>Agro Verde</h3>
+        <p>Foco em soluções tecnológicas para o agronegócio sustentável e a preservação do solo.</p>
+        <div class="card-footer"><span class="badge">AgroTech</span><a class="visit" href="https://gabriellolls.github.io/Site-FETEC/" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+      <article class="card" data-search="cultivação agricultura sustentável técnicas agrícolas práticas eficientes">
+        <div class="card-image-wrap">
+          <!-- 🖼️ COLOQUE/TROQUE A IMAGEM AQUI: altere o src abaixo -->
+          <img class="card-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRomSbXNslqDGl2-WyxcdPPBe9-hD6_Y8diqmi3FSARAQ&s=10" alt="Imagem ilustrativa de CultivAção"></div>
+        <div class="icon">🌱</div><h3>CultivAção</h3>
+        <p>Design refinado com práticas e diretrizes para técnicas agrícolas mais limpas e eficientes.</p>
+        <div class="card-footer"><span class="badge">Cultivo</span><a class="visit" href="https://ddiasgabriela-design.github.io/agriculturaSustentavel/" target="_blank" rel="noopener">Visitar ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <div id="empty" class="empty">Nenhum projeto encontrado. Tente outra palavra-chave.</div>
+
+  <footer>
+    <div>🌱 <strong>EcoTech Hub</strong> — tecnologia com propósito.</div>
+    <div>Desenvolvido por <strong>Miguel de Oliveira Prestes</strong> • Informática para Internet</div>
+  </footer>
+</main>
+
+<button class="top" id="topBtn" title="Voltar ao topo">↑</button>
+
+<!--
+========================================================
+🖼️ ÁREA PARA COLOCAR/TROCAR AS IMAGENS DOS PROJETOS
+========================================================
+Coloque suas imagens na pasta "imagens" e altere os nomes
+abaixo. Exemplo: "Recicla Tech": "minha-foto.jpg"
+========================================================
+-->
+
+<script>
+  // 🖼️ EDITE SOMENTE OS NOMES DOS ARQUIVOS AQUI
+  <!--
+  ========================================================
+  🖼️ LUGAR PARA COLOCAR SUAS IMAGENS
+  ========================================================
+  Você pode trocar qualquer imagem diretamente no src="..."
+  dos cards acima. Exemplo:
+
+  <img class="card-image" src="imagens/minha-imagem.jpg" alt="Minha imagem">
+
+  Basta colocar o arquivo dentro da pasta "imagens" e trocar
+  o nome depois de src=.
+  ========================================================
+  -->
+  const IMAGENS = {
+    "Recicla Tech": "recicla-tech.png",
+    "Reciclagem Inteligente": "reciclagem-inteligente.png",
+    "Logística Reversa (Re-Loop)": "re-loop.png",
+    "AquaEco": "agua.png",
+    "EcoOceano": "agua.png",
+    "Mar Vivo": "agua.png",
+    "EcoCity": "cidades.png",
+    "Cidade Sustentável": "cidades.png",
+    "EcoCity Nexus": "cidades.png",
+    "Tecnologia Sustentável": "tecnologia.png",
+    "Sustentabilidade e Tecnologia": "tecnologia.png",
+    "Tecnologia & Natureza": "tecnologia.png",
+    "Agro Verde": "agro.png",
+    "CultivAção": "agro.png"
+  };
+
+  // Aplica automaticamente as imagens aos cards pelo nome do projeto.
+  document.querySelectorAll('.card').forEach(card => {
+    const title = card.querySelector('h3')?.textContent.trim();
+    const file = IMAGENS[title];
+    const image = card.querySelector('.card-image');
+    if (file && image) image.src = `imagens/${file}`;
+  });
+
+  const input = document.getElementById('search');
+  const cards = [...document.querySelectorAll('.card')];
+  const sections = [...document.querySelectorAll('section')];
+  const empty = document.getElementById('empty');
+  const topBtn = document.getElementById('topBtn');
+
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase().trim();
+    let visible = 0;
+
+    cards.forEach(card => {
+      const text = (card.innerText + ' ' + card.dataset.search).toLowerCase();
+      const show = !q || text.includes(q);
+      card.style.display = show ? 'flex' : 'none';
+      if(show) visible++;
+    });
+
+    sections.forEach(section => {
+      const sectionCards = [...section.querySelectorAll('.card')];
+      const hasVisible = sectionCards.some(card => card.style.display !== 'none');
+      section.style.display = hasVisible ? '' : 'none';
+    });
+
+    empty.style.display = visible ? 'none' : 'block';
+  });
+
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('show', window.scrollY > 500);
+  });
+
+  topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+</body>
+</html>
